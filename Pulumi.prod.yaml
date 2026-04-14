@@ -1,0 +1,12 @@
+config:
+  azure-native:location: eastus
+  acme-infra-hub:environment: prod
+  acme-infra-hub:hubCidr: "10.0.0.0/16"
+  acme-infra-hub:spokeCidrs:
+    fsi: "10.1.0.0/16"
+    retail: "10.2.0.0/16"
+    insurance: "10.3.0.0/16"
+    distribution: "10.4.0.0/16"
+    telco: "10.5.0.0/16"
+    media: "10.6.0.0/16"
+    tech: "10.7.0.0/16"

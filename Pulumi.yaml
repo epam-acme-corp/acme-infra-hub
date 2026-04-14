@@ -1,0 +1,6 @@
+name: acme-infra-hub
+runtime:
+  name: nodejs
+  options:
+    typescript: true
+description: Acme Corporation Hub Infrastructure — shared networking, security, and platform services
