@@ -5,6 +5,7 @@ export type HubOutputs = {
   hubVnetName: pulumi.Output<string>;
   hubResourceGroupName: pulumi.Output<string>;
   keyVaultUri: pulumi.Output<string | undefined>;
+  acrId: pulumi.Output<string>;
   acrLoginServer: pulumi.Output<string>;
   logAnalyticsWorkspaceId: pulumi.Output<string>;
   firewallPrivateIp: pulumi.Output<string>;

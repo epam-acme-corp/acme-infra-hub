@@ -2,6 +2,7 @@ import * as network from "@pulumi/azure-native/network";
 import { naming, tags } from "./config";
 import { resourceGroup } from "./resourceGroup";
 import { firewallSubnet } from "./networking";
+import { firewallRuleCollections } from "./firewallRules";
 
 export const firewallPublicIp = new network.PublicIPAddress("pip-firewall", {
   publicIpAddressName: `pip-${naming.firewall}`,
@@ -29,42 +30,7 @@ export const firewallPolicyRuleCollectionGroup = new network.FirewallPolicyRuleC
   resourceGroupName: resourceGroup.name,
   priority: 100,
   ruleCollectionGroupName: naming.firewallPolicyRc,
-  ruleCollections: [
-    {
-      name: "rc-network-spoke",
-      priority: 100,
-      ruleCollectionType: "FirewallPolicyFilterRuleCollection",
-      action: { type: "Allow" },
-      rules: [
-        {
-          name: "allow-spoke-to-spoke-via-hub",
-          ruleType: "NetworkRule",
-          ipProtocols: ["Any"],
-          sourceAddresses: ["10.0.0.0/8"],
-          destinationAddresses: ["10.0.0.0/8"],
-          destinationPorts: ["*"],
-        },
-      ],
-    },
-    {
-      name: "rc-app-egress",
-      priority: 200,
-      ruleCollectionType: "FirewallPolicyFilterRuleCollection",
-      action: { type: "Allow" },
-      rules: [
-        {
-          name: "allow-platform-fqdns",
-          ruleType: "ApplicationRule",
-          sourceAddresses: ["10.0.0.0/8"],
-          protocols: [
-            { protocolType: "Https", port: 443 },
-            { protocolType: "Http", port: 80 },
-          ],
-          targetFqdns: ["*.github.com", "*.docker.io", "*.azurecr.io", "*.microsoft.com"],
-        },
-      ],
-    },
-  ],
+  ruleCollections: firewallRuleCollections,
 });
 
 export const firewall = new network.AzureFirewall(naming.firewall, {

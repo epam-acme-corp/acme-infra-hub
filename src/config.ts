@@ -26,4 +26,7 @@ export const naming = {
   acr: `acracmehub${environment}`,
   logAnalytics: `log-acme-hub-${environment}`,
   monitorWorkspace: `mon-acme-hub-${environment}`,
+  managedGrafana: `graf-acme-hub-${environment}`,
 };
+
+export const spokePrometheusWorkspaceIds = config.getObject<Record<string, string>>("spokePrometheusWorkspaceIds") ?? {};
